@@ -1,0 +1,26 @@
+{
+  "$schema": "./lunar-model-routing.schema.json",
+  "version": 1,
+  "owner": "mission-control/lib/studio",
+  "executionEndpoint": "/api/studio/plan",
+  "imageEndpoint": "/api/studio/generate",
+  "tiers": {
+    "economy": { "modelAlias": "gpt-5.4-nano", "tasks": ["classify", "extract", "moderate"] },
+    "balanced": {
+      "modelAlias": "gpt-5.4-mini",
+      "tasks": ["prompt-compile", "script", "storyboard", "quality-grade"]
+    },
+    "frontier": { "modelAlias": "gpt-5.4", "tasks": ["campaign-strategy", "complex-reasoning"] },
+    "maximum": { "modelAlias": "gpt-5.5", "tasks": ["final-review"] },
+    "image": { "modelAlias": "gpt-image-2", "tasks": ["image-generation", "image-edit"] }
+  },
+  "guardrails": {
+    "clientMaySelectProviderModel": false,
+    "liveExecutionOwnedByMissionControl": true,
+    "requiresAuthenticatedStudioSession": true,
+    "requiresModeration": true,
+    "requiresRateLimit": true,
+    "requiresTenantScope": true,
+    "secretsAllowedInBrowser": false
+  }
+}
