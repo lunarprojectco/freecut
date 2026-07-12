@@ -31,7 +31,7 @@ const showcaseItems = [
     titleKey: 'projects.landing.showcase.timeline.title',
     descriptionKey: 'projects.landing.showcase.timeline.description',
     icon: Layers,
-    media: '/assets/landing/timeline.png',
+    media: `${import.meta.env.BASE_URL}assets/landing/timeline.png`,
     className: 'md:col-span-2 md:row-span-1',
     aspectClass: 'aspect-[2/1]',
   },
@@ -40,7 +40,7 @@ const showcaseItems = [
     titleKey: 'projects.landing.showcase.keyframe.title',
     descriptionKey: 'projects.landing.showcase.keyframe.description',
     icon: Play,
-    media: '/assets/landing/keyframe.png',
+    media: `${import.meta.env.BASE_URL}assets/landing/keyframe.png`,
     className: 'md:row-span-2',
     aspectClass: 'aspect-[3/4] md:aspect-auto md:h-full',
   },
@@ -49,7 +49,7 @@ const showcaseItems = [
     titleKey: 'projects.landing.showcase.projects.title',
     descriptionKey: 'projects.landing.showcase.projects.description',
     icon: FolderOpen,
-    media: '/assets/landing/projects.png',
+    media: `${import.meta.env.BASE_URL}assets/landing/projects.png`,
     className: '',
     aspectClass: 'aspect-video',
   },
@@ -58,7 +58,7 @@ const showcaseItems = [
     titleKey: 'projects.landing.showcase.export.title',
     descriptionKey: 'projects.landing.showcase.export.description',
     icon: Download,
-    media: '/assets/landing/export.png',
+    media: `${import.meta.env.BASE_URL}assets/landing/export.png`,
     className: '',
     aspectClass: 'aspect-video',
   },
@@ -291,7 +291,7 @@ function LandingPage() {
           >
             <div className="relative aspect-video w-full overflow-hidden bg-muted">
               <img
-                src="/assets/landing/timeline.png"
+                src={`${import.meta.env.BASE_URL}assets/landing/timeline.png`}
                 alt={t('projects.landing.demoPreviewAlt')}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />

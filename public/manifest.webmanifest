@@ -32,7 +32,7 @@
   ],
   "screenshots": [
     {
-      "src": "/assets/landing/timeline.png",
+      "src": "assets/landing/timeline.png",
       "sizes": "2048x1536",
       "type": "image/png",
       "form_factor": "wide",
