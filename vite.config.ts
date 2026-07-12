@@ -57,6 +57,9 @@ const toolIgnorePatterns = [
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Lunar serves the static editor below the Mission Control origin. Upstream
+  // development remains rooted at `/`; production injects `/video-editor/`.
+  base: process.env.VITE_BASE_PATH?.trim() || '/',
   lint: {
     ...oxlintConfig,
     ignorePatterns: toolIgnorePatterns,
