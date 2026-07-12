@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["version", "owner", "executionEndpoint", "imageEndpoint", "tiers", "guardrails"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "owner": { "const": "mission-control/lib/studio" },
+    "executionEndpoint": { "const": "/api/studio/plan" },
+    "imageEndpoint": { "const": "/api/studio/generate" },
+    "tiers": { "type": "object", "minProperties": 5 },
+    "guardrails": { "type": "object" }
+  },
+  "additionalProperties": false
+}
