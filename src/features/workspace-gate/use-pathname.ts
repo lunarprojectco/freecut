@@ -51,7 +51,9 @@ function subscribe(listener: PathnameListener): () => void {
 }
 
 function getSnapshot(): string {
-  return typeof window === 'undefined' ? '/' : window.location.pathname
+  return typeof window === 'undefined'
+    ? '/'
+    : window.location.pathname.slice(Math.max(0, import.meta.env.BASE_URL.length - 1)) || '/'
 }
 
 function getServerSnapshot(): string {
