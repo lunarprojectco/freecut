@@ -5,10 +5,12 @@ STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 TARGET=/var/www/video-editor
 STAGE="/var/www/video-editor-stage-${STAMP}"
 VHOST=/etc/nginx/sites-enabled/mission-control.projectlunar.ai
-VHOST_BACKUP="/etc/nginx/sites-enabled/mission-control.projectlunar.ai.bak-${STAMP}"
+VHOST_BACKUP_DIR=/etc/nginx/backups/mission-control
+VHOST_BACKUP="${VHOST_BACKUP_DIR}/mission-control.projectlunar.ai.bak-${STAMP}"
 SNIPPET=/etc/nginx/snippets/lunar-video-editor.conf
 
 sudo mkdir -p "$STAGE"
+sudo mkdir -p "$VHOST_BACKUP_DIR"
 sudo tar -xzf /tmp/freecut-video-editor.tar.gz -C "$STAGE"
 test -f "$STAGE/index.html"
 
